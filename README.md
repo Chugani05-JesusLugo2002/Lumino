@@ -1,71 +1,56 @@
-# DSW-Lumino
+<div align=justify>
 
-## Content
-- [Description](#description)
-- [Structure](#structure)
+# :student: Lumino
 
-## Description
-Repositorio para el proyecto de Lumino, gestor académico en Django
+A educational platform where teachers manage lessons, upload content in markdown format and handle student marks. As student, you can request your marks certification and receive it by email and view easily your marks.
 
-## Structure
+## :wrench: Technologies
 
-### Apps
-- main
-- shared
-- users (Profile and Enrollement models)
-- accounts => (manage Authentification)
-- subjects => (Subject model)
-- lessons => (Lesson model)
+- `pip`
+- `Python`
+- `Django`
+- `django-rq` package.
+- `django-markdownify` package.
+- `weasyprint` package.
+- `HTML`
+- `CSS`
+- `Bootstrap 5`
+- `JavaScript`  
+- `JQuery`
 
-### Modelos
-1. Subjects:
-   - Code (Unique) (like PRO, DSW)
-   - Name
-   - Teacher (FK)
-   - Students (ManyToManyField = Enrollment model)
+## :star: Features
 
-2. Lessons:
-   - Title
-   - Content (Null)
-   - Subject (FK)
+1. **As student**, manage your subjects easily, inspect the lessons, the content, and find their respective teachers contact.
+2. **As teacher**, write your lessons fast using our accesible tools with Markdown support, allowing better customization of your content.
 
-3. Profile:
-   - Role (Enum: Student and Teacher)
-   - User (OneToOneField)
-   - Avatar
-  
-4. Enrollment:
-   - Student (FK => User)
-   - Subject (FK)
-   - Mark (Integer, Null)
-     Enrolled_at (DateField with auto_now_add)
-   
-## URLs
-1. Accounts:
-   - /login
-   - /signup
-   - /logout
+## :book: What we learned
 
-2. Subjects:
-   - /: Home page (Redirect a /subjects/)
-   - /subjects/: Redirect from /login
-   - /subjects/enroll/: Enroll to subjects form
-   - /subjects/unroll/: Unroll to subjects form
-   - /subjects/<subject_code>/: View subject
-   - /subjects/<subject_code>/marks/: List of all the students and their marks
-   - /subjects/<subject_code>/marks/add: Add marks to all the students
-   - /subjects/<subject_code>/marks/edit: Edit marks of all the students
-   - /subjects/<subject_code>/members/: List of all the students and the teacher from that subject
+### Redis, Django RQ and decouped tasks
 
-3. Lessons:
-   - /subjects/<subject_code>/lessons/: List of all the lessons from a subject
-   - /subjects/<subject_code>/lessons/add/: Add lesson
-   - /subjects/<subject_code>/lessons/<lesson_pk>/: View lesson detail
-   - /subjects/<subject_code>/lessons/<lesson_pk>/edit/: Edit lesson
-   - /subjects/<subject_code>/lessons/<lesson_pk>/delete/: Delete lesson
+We used the `django-rq` package to create a decouped task for send the mark certification to the student via email. We learned about how use it with Redis and how that feature makes an impact in the application performance.
 
-4. Users:
-    - /user/: Redirect to my profile
-    - /user/edit: Edit profile
-    - /user/certificate/: Generate and send marks certificat
-    - /users/<username>/: View profile of other users
+### PDF generation with Django templates
+
+To send the mark certification, we generate a PDF with that information using Django templates for that. We learned how customize it, adding our signature and own style with CSS.
+
+### Custom Django template tags
+
+To enhance our workflow, we develop some custom Django template tags to use it in the development process, making our job more understandable and clean.
+
+## :eyes: Demostration
+
+<div align=center>
+
+![Homepage screenshot](homepage-screenshot.png)
+
+*Homepage demostration*
+
+</div>
+
+## :question: How run this app?
+
+First, look quickly our system requirements to start the project in: [LuminoDocs - Requeriments](https://chugani05-jesuslugo2002.github.io/LuminoDocs/requeriments.html).
+
+You can find detailed instructions in the documentation site: [LuminoDocs - Installation](https://chugani05-jesuslugo2002.github.io/LuminoDocs/installation.html).
+
+</div>
